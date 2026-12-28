@@ -18,6 +18,14 @@ def main():
             encoding="utf-8",
         )
         print(result.stdout)
+
+        diff_result = subprocess.run(
+            ["git", "diff"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+        print(diff_result.stdout)
     elif args.command == "pr":
         pass
 
