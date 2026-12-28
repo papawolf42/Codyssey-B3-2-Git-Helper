@@ -1,4 +1,5 @@
 import argparse
+import subprocess
 import sys
 
 
@@ -10,7 +11,13 @@ def main():
     args = parser.parse_args()
 
     if args.command == "commit":
-        pass
+        result = subprocess.run(
+            ["git", "status", "--porcelain"],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+        print(result.stdout)
     elif args.command == "pr":
         pass
 
