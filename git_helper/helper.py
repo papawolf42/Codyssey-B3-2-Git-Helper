@@ -1,9 +1,13 @@
 import sys
 
+from git_helper.config import load_env
 from git_helper.git import git_diff, git_status
 
 
 class GitHelper:
+    def __init__(self):
+        self.env = load_env()
+
     def generate_commit_message(self):
         result = git_status()
         if result.returncode != 0:
