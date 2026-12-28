@@ -1,15 +1,12 @@
-import argparse
 import sys
 
 from git_helper.helper import GitHelper
+from git_helper.parser import Parser
 
 
 def main():
-    parser = argparse.ArgumentParser()
-    subparsers = parser.add_subparsers(dest="command", required=True)
-    subparsers.add_parser("commit")
-    subparsers.add_parser("pr")
-    args = parser.parse_args()
+    parser = Parser(["commit", "pr"])
+    args = parser.parse()
 
     helper = GitHelper()
     if args.command == "commit":
