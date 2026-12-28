@@ -1,6 +1,7 @@
 import argparse
-import subprocess
 import sys
+
+from git_helper.git import git_diff, git_status
 
 
 def main():
@@ -11,20 +12,10 @@ def main():
     args = parser.parse_args()
 
     if args.command == "commit":
-        result = subprocess.run(
-            ["git", "status", "--porcelain"],
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-        )
+        result = git_status()
         print(result.stdout)
 
-        diff_result = subprocess.run(
-            ["git", "diff"],
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-        )
+        diff_result = git_diff()
         print(diff_result.stdout)
     elif args.command == "pr":
         pass
