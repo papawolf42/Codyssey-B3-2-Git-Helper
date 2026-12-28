@@ -1,7 +1,7 @@
 import argparse
 import sys
 
-from git_helper.git import git_diff, git_status
+from git_helper.helper import GitHelper
 
 
 def main():
@@ -11,12 +11,9 @@ def main():
     subparsers.add_parser("pr")
     args = parser.parse_args()
 
+    helper = GitHelper()
     if args.command == "commit":
-        result = git_status()
-        print(result.stdout)
-
-        diff_result = git_diff()
-        print(diff_result.stdout)
+        return helper.generate_commit_message()
     elif args.command == "pr":
         pass
 
