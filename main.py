@@ -1,9 +1,11 @@
 import sys
 
+from git_helper.decorator import handle_error
 from git_helper.helper import GitHelper
 from git_helper.parser import Parser
 
 
+@handle_error
 def main():
     parser = Parser(["commit", "pr"])
     args = parser.parse()
