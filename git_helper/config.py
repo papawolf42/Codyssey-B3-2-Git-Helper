@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 
-REQUIRED_KEYS = ["OPENAI_API_KEY"]
+REQUIRED_KEYS = ["OPENAI_API_KEY", "GEMINI_API_KEY"]
 
 
 def _read_dotenv():
