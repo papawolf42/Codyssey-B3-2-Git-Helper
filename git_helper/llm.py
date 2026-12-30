@@ -14,9 +14,7 @@ class LLM:
         try:
             data = self._send_request(req)
         except urllib.error.HTTPError as err:
-            raise ValueError(
-                f"AI API 오류 ({err.code}): {err.reason}"
-            ) from None
+            raise ValueError(self._format_http_error(err)) from None
         except urllib.error.URLError as err:
             raise OSError(f"AI API 네트워크 오류: {err.reason}") from None
         return data["choices"][0]["message"]["content"].strip()
@@ -39,3 +37,17 @@ class LLM:
     def _send_request(self, req):
         with urllib.request.urlopen(req, timeout=30) as resp:
             return json.loads(resp.read().decode("utf-8"))
+
+    # 상태 코드 레퍼런스: https://developer.mozilla.org/ko/docs/Web/HTTP/Reference/Status
+    def _format_http_error(self, err):
+        detail = ""
+        try:
+            body = json.loads(err.read().decode("utf-8", errors="replace"))
+            if isinstance(body, list) and body:
+                body = body[0]
+            detail = body["error"]["message"].strip()
+        except (ValueError, KeyError, TypeError, AttributeError):
+            pass
+        if detail:
+            return f"{err.code} {err.reason}: {detail}"
+        return f"{err.code} {err.reason}"
