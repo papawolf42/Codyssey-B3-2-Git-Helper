@@ -13,10 +13,12 @@ class LLM:
         req = self._build_request(prompt)
         try:
             data = self._send_request(req)
-        except urllib.error.HTTPError as err:
-            raise ValueError(self._format_http_error(err)) from None
-        except urllib.error.URLError as err:
-            raise OSError(f"AI API 네트워크 오류: {err.reason}") from None
+        except (
+            urllib.error.URLError,
+            TimeoutError,
+            json.JSONDecodeError,
+        ) as err:
+            raise self._format_error(err) from None
         return data["choices"][0]["message"]["content"].strip()
 
     def _build_request(self, prompt):
@@ -51,3 +53,15 @@ class LLM:
         if detail:
             return f"{err.code} {err.reason}: {detail}"
         return f"{err.code} {err.reason}"
+
+    def _format_error(self, err):
+        # HTTPError가 URLError의 자식이므로 먼저 검사한다.
+        if isinstance(err, urllib.error.HTTPError):
+            return ValueError(self._format_http_error(err))
+        if isinstance(err, TimeoutError):
+            return OSError("요청 시간이 초과되었습니다.")
+        if isinstance(err, urllib.error.URLError):
+            return OSError(f"네트워크 오류: {err.reason}")
+        if isinstance(err, json.JSONDecodeError):
+            return ValueError("응답을 JSON으로 해석할 수 없습니다.")
+        return err

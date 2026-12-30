@@ -32,7 +32,10 @@ def _check_required_keys(env):
             break
     if not found:
         names = ", ".join(REQUIRED_KEYS)
-        raise ValueError(f"필요한 환경변수가 없습니다: {names}")
+        raise ValueError(
+            f"{names} 환경변수가 설정되지 않았습니다.\n"
+            '## 예) export GEMINI_API_KEY="YOUR_KEY"'
+        )
 
 
 def load_env():

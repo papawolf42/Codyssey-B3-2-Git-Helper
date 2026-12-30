@@ -18,7 +18,7 @@ class GitHelper:
             print(f"[ERROR] {result.stderr.strip()}", file=sys.stderr)
             return 1
         if not result.stdout:
-            print("[INFO] 변경 사항이 없습니다.")
+            print("[INFO] 변경 사항이 없습니다. 커밋 메시지를 생성하지 않고 종료합니다.")
             return 0
         print(result.stdout)
 
