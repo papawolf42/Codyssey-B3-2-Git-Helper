@@ -19,7 +19,7 @@ class LLM:
             json.JSONDecodeError,
         ) as err:
             raise self._format_error(err) from None
-        return data["choices"][0]["message"]["content"].strip()
+        return self._extract_message(data)
 
     def _build_request(self, prompt):
         payload = {
@@ -39,6 +39,15 @@ class LLM:
     def _send_request(self, req):
         with urllib.request.urlopen(req, timeout=30) as resp:
             return json.loads(resp.read().decode("utf-8"))
+
+    def _extract_message(self, data):
+        try:
+            message = data["choices"][0]["message"]["content"].strip()
+        except (KeyError, IndexError, TypeError, AttributeError):
+            raise ValueError("응답에서 메시지를 찾을 수 없습니다.") from None
+        if not message:
+            raise ValueError("AI가 빈 메시지를 반환했습니다. 다시 실행해 주세요.")
+        return message
 
     # 상태 코드 레퍼런스: https://developer.mozilla.org/ko/docs/Web/HTTP/Reference/Status
     def _format_http_error(self, err):
