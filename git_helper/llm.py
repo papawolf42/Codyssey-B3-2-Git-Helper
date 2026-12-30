@@ -9,7 +9,7 @@ class LLM:
     def __init__(self, env):
         self.provider = get_provider(env)
 
-    def generate(self, prompt):
+    def _build_request(self, prompt):
         payload = {
             "model": self.provider["model"],
             "messages": [{"role": "user", "content": prompt}],
@@ -17,15 +17,21 @@ class LLM:
         headers = {"Content-Type": "application/json"}
         if self.provider["key"]:
             headers["Authorization"] = f"Bearer {self.provider['key']}"
-        req = urllib.request.Request(
+        return urllib.request.Request(
             self.provider["url"],
             data=json.dumps(payload).encode("utf-8"),
             headers=headers,
             method="POST",
         )
+
+    def _send_request(self, req):
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+
+    def generate(self, prompt):
+        req = self._build_request(prompt)
         try:
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                data = json.loads(resp.read().decode("utf-8"))
+            data = self._send_request(req)
         except urllib.error.HTTPError as err:
             raise ValueError(
                 f"AI API 오류 ({err.code}): {err.reason}"
