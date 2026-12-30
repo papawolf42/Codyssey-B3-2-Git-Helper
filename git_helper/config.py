@@ -1,7 +1,12 @@
 import os
 from pathlib import Path
 
-REQUIRED_KEYS = ["OPENAI_API_KEY", "GEMINI_API_KEY", "DEEPSEEK_API_KEY"]
+REQUIRED_KEYS = [
+    "OPENAI_API_KEY",
+    "GEMINI_API_KEY",
+    "DEEPSEEK_API_KEY",
+    "LOCAL_LLM_URL",
+]
 
 
 def _read_dotenv():
