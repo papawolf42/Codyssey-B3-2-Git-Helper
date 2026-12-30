@@ -1,4 +1,5 @@
 import json
+import urllib.error
 import urllib.request
 
 from git_helper.providers import get_provider
@@ -22,6 +23,13 @@ class LLM:
             headers=headers,
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as err:
+            raise ValueError(
+                f"AI API 오류 ({err.code}): {err.reason}"
+            ) from None
+        except urllib.error.URLError as err:
+            raise OSError(f"AI API 네트워크 오류: {err.reason}") from None
         return data["choices"][0]["message"]["content"].strip()
