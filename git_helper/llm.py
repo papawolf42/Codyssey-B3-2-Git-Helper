@@ -9,6 +9,18 @@ class LLM:
     def __init__(self, env):
         self.provider = get_provider(env)
 
+    def generate(self, prompt):
+        req = self._build_request(prompt)
+        try:
+            data = self._send_request(req)
+        except urllib.error.HTTPError as err:
+            raise ValueError(
+                f"AI API 오류 ({err.code}): {err.reason}"
+            ) from None
+        except urllib.error.URLError as err:
+            raise OSError(f"AI API 네트워크 오류: {err.reason}") from None
+        return data["choices"][0]["message"]["content"].strip()
+
     def _build_request(self, prompt):
         payload = {
             "model": self.provider["model"],
@@ -27,15 +39,3 @@ class LLM:
     def _send_request(self, req):
         with urllib.request.urlopen(req, timeout=30) as resp:
             return json.loads(resp.read().decode("utf-8"))
-
-    def generate(self, prompt):
-        req = self._build_request(prompt)
-        try:
-            data = self._send_request(req)
-        except urllib.error.HTTPError as err:
-            raise ValueError(
-                f"AI API 오류 ({err.code}): {err.reason}"
-            ) from None
-        except urllib.error.URLError as err:
-            raise OSError(f"AI API 네트워크 오류: {err.reason}") from None
-        return data["choices"][0]["message"]["content"].strip()
