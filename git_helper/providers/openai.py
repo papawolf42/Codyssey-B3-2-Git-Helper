@@ -6,6 +6,6 @@ def get_config(env):
         return {
             "url": URL,
             "key": env["OPENAI_API_KEY"],
-            "model": env.get("OPENAI_MODEL", ""),
+            "model": env.get("OPENAI_MODEL") or "gpt-6-luna",
         }
     return None

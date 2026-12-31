@@ -6,6 +6,6 @@ def get_config(env):
         return {
             "url": URL,
             "key": env["DEEPSEEK_API_KEY"],
-            "model": env.get("DEEPSEEK_MODEL", ""),
+            "model": env.get("DEEPSEEK_MODEL") or "deepseek-flash",
         }
     return None

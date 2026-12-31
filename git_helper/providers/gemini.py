@@ -9,6 +9,6 @@ def get_config(env):
         return {
             "url": URL,
             "key": env["GEMINI_API_KEY"],
-            "model": env.get("GEMINI_MODEL", ""),
+            "model": env.get("GEMINI_MODEL") or "gemini-3.5-flash-lite",
         }
     return None
