@@ -10,3 +10,11 @@ def print_commit_message(message, warnings):
         print(f"[WARN] {warning}")
     print("[DONE] 커밋 메시지 생성 완료")
     print(f"\n--- Commit Message ---\n{message}\n----------------------")
+
+
+def print_pr_message(title, body, warnings):
+    for warning in warnings:
+        print(f"[WARN] {warning}")
+    print("[DONE] PR 초안 생성 완료")
+    print(f"\n--- PR Title ---\n{title}")
+    print(f"\n--- PR Body ---\n{body}\n---------------")
