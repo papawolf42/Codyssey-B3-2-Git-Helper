@@ -15,4 +15,4 @@ def git_status():
 
 
 def git_diff():
-    return run_git(["diff"])
+    return run_git(["diff", "HEAD"])
