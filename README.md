@@ -25,3 +25,19 @@ cp .env.example .env
 | 로컬 AI | `LOCAL_LLM_URL`, `LOCAL_LLM_MODEL` | 없음 |
 | Gemini | `GEMINI_API_KEY` | `gemini-3.5-flash-lite` |
 | OpenAI | `OPENAI_API_KEY` | `gpt-6-luna` |
+
+## 사용법
+
+Git 저장소 안에서, **커밋하기 전에** 실행합니다.
+
+```bash
+python main.py commit   # 커밋 메시지 생성
+python main.py pr       # PR 제목과 본문 생성
+```
+
+| 옵션 | 설명 | 기본값 |
+|---|---|---|
+| `--model` | 사용할 모델 | `.env`의 모델, 없으면 기본 모델 |
+| `--temperature` | 낮을수록 일정하고 높을수록 다양한 결과 | `0.2` |
+| `--max-tokens` | AI 응답의 최대 토큰 수 | `4000` |
+| `--safe-mode` | API 키, 이메일 등을 가리고 전송 | 꺼짐 |
