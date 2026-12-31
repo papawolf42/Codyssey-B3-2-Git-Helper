@@ -10,7 +10,7 @@ def main():
     parser = Parser(["commit", "pr"])
     args = parser.parse()
 
-    helper = GitHelper()
+    helper = GitHelper(args)
     if args.command == "commit":
         return helper.generate_commit_message()
     elif args.command == "pr":

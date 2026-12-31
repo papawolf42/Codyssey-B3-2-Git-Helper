@@ -1,5 +1,7 @@
 import subprocess
 
+from git_helper.safe_mode import mask_secrets
+
 
 def run_git(args):
     result = subprocess.run(
@@ -17,5 +19,6 @@ def git_status():
     return run_git(["status", "--porcelain"])
 
 
+@mask_secrets
 def git_diff():
     return run_git(["diff", "HEAD"])

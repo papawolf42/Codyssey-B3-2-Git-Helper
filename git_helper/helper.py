@@ -22,7 +22,8 @@ COMMIT_PROMPT = (
 
 
 class GitHelper:
-    def __init__(self):
+    def __init__(self, args):
+        self.args = args
         self.env = load_env()
         self.llm = LLM(self.env)
 
@@ -32,7 +33,7 @@ class GitHelper:
             print("[INFO] 변경 사항이 없습니다. 커밋 메시지를 생성하지 않고 종료합니다.")
             return 0
 
-        diff_text = git_diff()
+        diff_text = git_diff(self.args.safe_mode)
         print_changes_info(status_text, diff_text)
         print("[INFO] AI API 요청 중...")
 
