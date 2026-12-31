@@ -2,12 +2,15 @@ import subprocess
 
 
 def run_git(args):
-    return subprocess.run(
+    result = subprocess.run(
         ["git"] + args,
         capture_output=True,
         text=True,
         encoding="utf-8",
     )
+    if result.returncode != 0:
+        raise ValueError(result.stderr.strip())
+    return result.stdout
 
 
 def git_status():

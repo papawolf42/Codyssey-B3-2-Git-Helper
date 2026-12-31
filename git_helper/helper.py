@@ -1,5 +1,3 @@
-import sys
-
 from git_helper.config import load_env
 from git_helper.formatter import (
     format_commit_message,
@@ -29,22 +27,19 @@ class GitHelper:
         self.llm = LLM(self.env)
 
     def generate_commit_message(self):
-        result = git_status()
-        if result.returncode != 0:
-            print(f"[ERROR] {result.stderr.strip()}", file=sys.stderr)
-            return 1
-        if not result.stdout:
+        status_text = git_status()
+        if not status_text:
             print("[INFO] 변경 사항이 없습니다. 커밋 메시지를 생성하지 않고 종료합니다.")
             return 0
 
-        diff_result = git_diff()
-        print_changes_info(result.stdout, diff_result.stdout)
+        diff_text = git_diff()
+        print_changes_info(status_text, diff_text)
         print("[INFO] AI API 요청 중...")
 
         prompt = (
             COMMIT_PROMPT
-            + f"[git status]\n{result.stdout}\n"
-            + f"[git diff]\n{diff_result.stdout}"
+            + f"[git status]\n{status_text}\n"
+            + f"[git diff]\n{diff_text}"
         )
         message = self.llm.generate(prompt)
         message, warnings = format_commit_message(message)
