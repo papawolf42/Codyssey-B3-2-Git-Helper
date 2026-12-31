@@ -14,7 +14,7 @@ def main():
     if args.command == "commit":
         return helper.generate_commit_message()
     elif args.command == "pr":
-        pass
+        return helper.generate_pr_message()
 
     return 0
 

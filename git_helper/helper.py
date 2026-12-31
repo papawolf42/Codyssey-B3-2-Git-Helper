@@ -1,9 +1,13 @@
 from git_helper.config import load_env
-from git_helper.formatter import print_changes_info, print_commit_message
+from git_helper.formatter import (
+    print_changes_info,
+    print_commit_message,
+    print_pr_message,
+)
 from git_helper.git import git_diff, git_status
 from git_helper.llm import LLM
-from git_helper.prompts import COMMIT_PROMPT
-from git_helper.validator import validate_commit_message
+from git_helper.prompts import COMMIT_PROMPT, PR_PROMPT
+from git_helper.validator import validate_commit_message, validate_pr_message
 
 
 class GitHelper:
@@ -21,6 +25,17 @@ class GitHelper:
         message = self.llm.generate(COMMIT_PROMPT + changes)
         message, warnings = validate_commit_message(message)
         print_commit_message(message, warnings)
+        return 0
+
+    def generate_pr_message(self):
+        changes = self._collect_changes()
+        if not changes:
+            print("[INFO] 변경 사항이 없습니다. PR 초안을 생성하지 않고 종료합니다.")
+            return 0
+
+        message = self.llm.generate(PR_PROMPT + changes)
+        title, body, warnings = validate_pr_message(message)
+        print_pr_message(title, body, warnings)
         return 0
 
     def _collect_changes(self):
