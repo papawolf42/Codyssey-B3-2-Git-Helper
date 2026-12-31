@@ -1,7 +1,11 @@
 import sys
 
 from git_helper.config import load_env
-from git_helper.formatter import print_changes_info, print_commit_message
+from git_helper.formatter import (
+    format_commit_message,
+    print_changes_info,
+    print_commit_message,
+)
 from git_helper.git import git_diff, git_status
 from git_helper.llm import LLM
 
@@ -43,5 +47,6 @@ class GitHelper:
             + f"[git diff]\n{diff_result.stdout}"
         )
         message = self.llm.generate(prompt)
-        print_commit_message(message)
+        message, warnings = format_commit_message(message)
+        print_commit_message(message, warnings)
         return 0
