@@ -14,7 +14,7 @@ class GitHelper:
     def __init__(self, args):
         self.args = args
         self.env = load_env()
-        self.llm = LLM(self.env)
+        self.llm = LLM(self.env, args)
 
     def generate_commit_message(self):
         changes = self._collect_changes()

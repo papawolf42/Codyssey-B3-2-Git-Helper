@@ -6,8 +6,9 @@ from git_helper.providers import get_provider
 
 
 class LLM:
-    def __init__(self, env):
+    def __init__(self, env, args):
         self.provider = get_provider(env)
+        self.args = args
 
     def generate(self, prompt):
         req = self._build_request(prompt)
@@ -23,8 +24,10 @@ class LLM:
 
     def _build_request(self, prompt):
         payload = {
-            "model": self.provider["model"],
+            "model": self.args.model or self.provider["model"],
             "messages": [{"role": "user", "content": prompt}],
+            "temperature": self.args.temperature,
+            "max_tokens": self.args.max_tokens,
         }
         headers = {"Content-Type": "application/json"}
         if self.provider["key"]:
@@ -46,7 +49,7 @@ class LLM:
         except (KeyError, IndexError, TypeError, AttributeError):
             raise ValueError("응답에서 메시지를 찾을 수 없습니다.") from None
         if not message:
-            raise ValueError("AI가 빈 메시지를 반환했습니다. 다시 실행해 주세요.")
+            raise ValueError("AI가 빈 메시지를 반환했습니다. --max-tokens를 늘려 다시 실행해 주세요.")
         return message
 
     # 상태 코드 레퍼런스: https://developer.mozilla.org/ko/docs/Web/HTTP/Reference/Status
