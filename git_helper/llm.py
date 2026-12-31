@@ -1,3 +1,4 @@
+import http.client
 import json
 import urllib.error
 import urllib.request
@@ -16,6 +17,7 @@ class LLM:
             data = self._send_request(req)
         except (
             urllib.error.URLError,
+            http.client.HTTPException,
             TimeoutError,
             json.JSONDecodeError,
         ) as err:
@@ -74,6 +76,8 @@ class LLM:
             return OSError("요청 시간이 초과되었습니다.")
         if isinstance(err, urllib.error.URLError):
             return OSError(f"네트워크 오류: {err.reason}")
+        if isinstance(err, http.client.HTTPException):
+            return OSError(f"네트워크 오류: {err}")
         if isinstance(err, json.JSONDecodeError):
             return ValueError("응답을 JSON으로 해석할 수 없습니다.")
         return err
