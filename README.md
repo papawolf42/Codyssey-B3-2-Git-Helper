@@ -10,8 +10,8 @@ Git 변경 사항(`git status`, `git diff`)을 읽어 AI로 커밋 메시지와 
 ## 설치
 
 ```bash
-git clone <저장소 주소>
-cd <내려받은 폴더>
+git clone https://github.com/papawolf42/Codyssey-B3-2-Git-Helper.git
+cd Codyssey-B3-2-Git-Helper
 cp .env.example .env
 ```
 
