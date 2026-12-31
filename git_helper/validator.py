@@ -4,11 +4,7 @@ PR_TITLE_MAX = 80
 
 
 def validate_commit_message(message):
-    title, lines = _find_title(message)
-    if not title:
-        return message, ["커밋 제목을 찾지 못해 AI 응답을 그대로 출력합니다."]
-
-    warnings = []
+    title, lines, warnings = _find_title(message)
     if len(title) > COMMIT_TITLE_MAX:
         title = _cut_title(title, COMMIT_TITLE_MAX)
         warnings.append(f"커밋 제목이 {COMMIT_TITLE_MAX}자를 넘어 잘랐습니다.")
@@ -23,11 +19,7 @@ def validate_commit_message(message):
 
 
 def validate_pr_message(message):
-    title, lines = _find_title(message)
-    if not title:
-        return "(작성 필요)", message, ["PR 제목을 찾지 못해 AI 응답을 그대로 출력합니다."]
-
-    warnings = []
+    title, lines, warnings = _find_title(message)
     if len(title) > PR_TITLE_MAX:
         title = _cut_title(title, PR_TITLE_MAX)
         warnings.append(f"PR 제목이 {PR_TITLE_MAX}자를 넘어 잘랐습니다.")
@@ -47,8 +39,10 @@ def _find_title(message):
     lines = [line.strip() for line in message.splitlines()]
     for index, line in enumerate(lines):
         if line.startswith(("feat: ", "fix: ", "refactor: ", "docs: ", "chore: ")):
-            return line, lines[index + 1 :]
-    return "", lines
+            return line, lines[index + 1 :], []
+    if lines[0].startswith(("## ", "- ")):
+        return "(작성 필요)", lines, ["제목을 찾지 못했습니다."]
+    return lines[0], lines[1:], ["제목이 'feat: ' 같은 형식이 아니라서 첫 줄을 제목으로 썼습니다."]
 
 
 def _cut_title(title, limit):
