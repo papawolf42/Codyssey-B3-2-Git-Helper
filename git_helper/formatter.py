@@ -1,0 +1,10 @@
+def print_changes_info(status_text, diff_text):
+    file_count = len(status_text.splitlines())
+    diff_lines = len(diff_text.splitlines())
+    print(f"[INFO] Git status 수집 완료: {file_count}개 파일 변경 감지")
+    print(f"[INFO] Git diff 수집 완료: {diff_lines}줄")
+
+
+def print_commit_message(message):
+    print("[DONE] 커밋 메시지 생성 완료")
+    print(f"\n--- Commit Message ---\n{message}\n----------------------")
