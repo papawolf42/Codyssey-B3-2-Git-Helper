@@ -1,12 +1,9 @@
 from git_helper.config import load_env
-from git_helper.formatter import (
-    format_commit_message,
-    print_changes_info,
-    print_commit_message,
-)
+from git_helper.formatter import print_changes_info, print_commit_message
 from git_helper.git import git_diff, git_status
 from git_helper.llm import LLM
 from git_helper.prompts import COMMIT_PROMPT
+from git_helper.validator import validate_commit_message
 
 
 class GitHelper:
@@ -22,7 +19,7 @@ class GitHelper:
             return 0
 
         message = self.llm.generate(COMMIT_PROMPT + changes)
-        message, warnings = format_commit_message(message)
+        message, warnings = validate_commit_message(message)
         print_commit_message(message, warnings)
         return 0
 
