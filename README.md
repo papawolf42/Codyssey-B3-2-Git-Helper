@@ -60,3 +60,32 @@ feat: PR 초안 생성 기능 추가
 - pr 명령 실행 시 PR 초안을 생성해 출력
 ----------------------
 ```
+
+### PR 초안
+
+```text
+$ python main.py pr --safe-mode
+[INFO] 안전 모드: 민감정보 0건을 가렸습니다.
+[INFO] Git status 수집 완료: 3개 파일 변경 감지
+[INFO] Git diff 수집 완료: 83줄
+[INFO] AI API 요청 중...
+[DONE] PR 초안 생성 완료
+
+--- PR Title ---
+feat: PR 초안 생성 기능 추가
+
+--- PR Body ---
+## Why
+- `pr` 명령이 `pass`로 비어 있어 PR 초안을 생성할 수 없었음
+
+## What
+- PR 초안 생성용 `PR_PROMPT` 추가
+- `generate_pr_message` 메서드 추가 (변경 사항 수집 → LLM 호출 → 검증 → 출력)
+- 변경 사항이 없으면 안내 메시지를 출력하고 종료
+- `main.py`의 `pr` 명령을 `generate_pr_message`에 연결
+
+## How to Test
+- `pr` 명령을 실행해 PR 초안이 정상 출력되는지 확인
+- 변경 사항이 없는 상태에서 `pr` 명령 실행 시 안내 메시지가 출력되는지 확인
+---------------
+```
